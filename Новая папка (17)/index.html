@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>BMW Россия | Ваши PNG-фото</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #fff; color: #1c1c1c; overflow-x: hidden; scroll-behavior: smooth; }
+        .container { max-width: 1360px; margin: 0 auto; padding: 0 32px; }
+        
+        .main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 32px;
+            max-width: 1400px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .logo-main {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            gap: 8px;
+        }
+        .logo-main i { font-size: 32px; color: white; }
+        .logo-main span { font-weight: 700; font-size: 1.3rem; color: white; }
+        .home-btn {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .home-btn:hover { background: #1e88e5; border-color: #1e88e5; }
+        
+        .nav-links { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+        .nav-item { position: relative; }
+        .nav-item > a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            padding: 5px 0;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .nav-item > a i { font-size: 0.7rem; }
+        .nav-item > a:hover { color: #1e88e5; }
+        .dropdown-menu {
+            position: absolute;
+            top: 35px;
+            left: 0;
+            background: #0a0e12;
+            min-width: 240px;
+            border-radius: 16px;
+            padding: 12px 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.2s;
+            z-index: 100;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+        .nav-item:hover .dropdown-menu { opacity: 1; visibility: visible; }
+        .dropdown-menu a {
+            display: block;
+            color: #ddd;
+            padding: 10px 24px;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+        .dropdown-menu a:hover { background: #1e88e5; color: white; }
+        .nav-icons { display: flex; gap: 20px; align-items: center; }
+        .nav-icons i, .user-auth-btn { color: white; font-size: 1.1rem; cursor: pointer; background: none; border: none; }
+        .user-auth-btn { font-size: 1rem; display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.1); padding: 6px 14px; border-radius: 40px; }
+        
+        .hero-slider {
+            height: 100vh;
+            min-height: 700px;
+            position: relative;
+            overflow: hidden;
+        }
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.2s ease;
+            display: flex;
+            align-items: flex-end;
+            padding-bottom: 80px;
+        }
+        .slide.active { opacity: 1; z-index: 2; }
+        .slide-content { max-width: 600px; margin-left: 8%; margin-bottom: 120px; color: white; text-shadow: 0 2px 15px rgba(0,0,0,0.3); }
+        .slide-content h2 { font-size: 3rem; font-weight: 700; margin-bottom: 16px; }
+        .btn-bmw { background: #1e88e5; color: white; padding: 12px 32px; border-radius: 40px; font-weight: 600; border: none; cursor: pointer; margin-top: 16px; }
+        .slider-controls { position: absolute; bottom: 40px; right: 40px; display: flex; gap: 12px; }
+        .slider-dot { width: 44px; height: 3px; background: rgba(255,255,255,0.5); cursor: pointer; }
+        .slider-dot.active-dot { background: white; width: 70px; }
+        
+        section { padding: 80px 0; }
+        .section-title { text-align: center; margin-bottom: 48px; }
+        .section-title h2 { font-size: 2.2rem; font-weight: 600; }
+        
+        .choose-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+        .choose-card {
+            background: linear-gradient(135deg, #0f1f2f 0%, #0a1520 100%);
+            color: white;
+            padding: 40px 20px;
+            border-radius: 28px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .choose-card:hover { transform: scale(1.02); }
+        .choose-card i { font-size: 48px; margin-bottom: 20px; }
+        .choose-card h3 { font-size: 1.5rem; margin-bottom: 10px; }
+        
+        .accessory-cats {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        .cat-btn {
+            background: #eef2f8;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+        .cat-btn.active, .cat-btn:hover { background: #1e88e5; color: white; }
+        .accessories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .accessory-card {
+            background: #fff;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border: 1px solid #eef2f8;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .accessory-card:hover { transform: translateY(-5px); }
+        .accessory-img { height: 200px; background-size: cover; background-position: center; background-color: #1a344d; }
+        .accessory-info { padding: 20px; }
+        .accessory-info h3 { font-size: 1.2rem; margin-bottom: 8px; }
+        .accessory-price { font-weight: 700; color: #1e88e5; font-size: 1.2rem; margin: 8px 0; }
+        
+        .models-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .model-card {
+            background: #fff;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border: 1px solid #eef2f8;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .model-card:hover { transform: translateY(-5px); }
+        .model-img { height: 200px; background-size: cover; background-position: center; background-color: #1a344d; }
+        .model-info { padding: 20px; }
+        .model-info h3 { font-size: 1.3rem; font-weight: 700; }
+        .model-price { font-weight: 700; font-size: 1.2rem; color: #1e88e5; margin: 8px 0; }
+        .model-specs { font-size: 0.8rem; color: #5a6874; display: flex; gap: 15px; margin-top: 5px; }
+        .badge-used { display: inline-block; background: #ff9800; color: #000; font-size: 0.7rem; padding: 2px 8px; border-radius: 20px; margin-left: 8px; vertical-align: middle; }
+        
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        .offer-card {
+            background: #fff;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border: 1px solid #eef2f8;
+        }
+        .offer-img { height: 180px; background-size: cover; background-position: center; }
+        .offer-content { padding: 20px; }
+        .offer-content h3 { font-size: 1.2rem; margin-bottom: 8px; }
+        .offer-link { color: #1e88e5; font-weight: 600; cursor: pointer; margin-top: 12px; display: inline-block; }
+        
+        .form-section { background: #f8fafd; border-radius: 32px; padding: 50px; margin-top: 40px; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group input, .form-group select { width: 100%; padding: 14px 18px; border-radius: 16px; border: 1px solid #e0e6ed; font-family: inherit; font-size: 1rem; }
+        .checkbox-group { margin: 16px 0; display: flex; align-items: center; gap: 12px; }
+        .btn-submit { background: #1e88e5; color: white; padding: 14px 40px; border-radius: 40px; border: none; cursor: pointer; }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal.active { display: flex; }
+        .modal-content {
+            background: white;
+            max-width: 1000px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 32px;
+            padding: 30px;
+            position: relative;
+        }
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        .car-detail {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .car-detail img { width: 100%; border-radius: 24px; max-height: 400px; object-fit: cover; background: #eef2f8; }
+        .car-detail h2 { font-size: 2rem; margin-top: 0; }
+        .car-detail .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            background: #f8fafd;
+            padding: 20px;
+            border-radius: 24px;
+            margin-top: 10px;
+        }
+        .car-detail .spec-item { font-weight: 500; }
+        .car-detail .spec-value { color: #1e88e5; font-weight: 700; }
+        
+        .service-form select, .service-form input, .testdrive-form select, .testdrive-form input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 16px;
+            border: 1px solid #ddd;
+        }
+        .dealer-list { margin-top: 20px; }
+        .dealer-item { padding: 12px; border-bottom: 1px solid #eee; }
+        
+        .used-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #f5f7fb;
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 100px 40px 60px;
+        }
+        .used-page.active { display: block; }
+        .close-used {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 32px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        .used-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        .used-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .used-card:hover { transform: translateY(-5px); }
+        .used-img { height: 180px; background-size: cover; background-position: center; background-color: #1a344d; }
+        .used-info { padding: 20px; }
+        .used-price { font-size: 1.4rem; font-weight: 800; color: #1e88e5; }
+        
+        footer { background: #0a0e12; color: #b0c4de; padding: 60px 0 30px; margin-top: 60px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-col h4 { color: white; margin-bottom: 20px; }
+        .footer-col a { display: block; color: #b0c4de; margin-bottom: 10px; font-size: 0.85rem; cursor: pointer; }
+        .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid #2a333c; }
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1a2a3a;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            z-index: 3100;
+            transition: 0.3s;
+            pointer-events: none;
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); }
+        @media (max-width: 860px) { .nav-links { display: none; } .form-grid { grid-template-columns: 1fr; } .container { padding: 0 20px; } }
+    </style>
+</head>
+<body>
+
+<header class="main-header">
+    <div class="nav-container">
+        <div class="logo-area">
+            <div class="logo-main" id="logoHome"><i class="fab fa-bmw"></i><span>BMW.ru</span></div>
+            <button class="home-btn" id="homeButton">🏠 На главную</button>
+        </div>
+        <div class="nav-links">
+            <div class="nav-item"><a>Модельный ряд <i class="fas fa-chevron-down"></i></a><div class="dropdown-menu"><a data-filter="all">Все модели</a><a data-filter="sedan">Седаны</a><a data-filter="suv">BMW X</a><a data-filter="coupe">Купе</a><a data-filter="electric">BMW i</a><a data-filter="m">M Power</a></div></div>
+            <div class="nav-item"><a>Покупка <i class="fas fa-chevron-down"></i></a><div class="dropdown-menu"><a data-action="purchase">Кредит</a><a data-action="tradein">Trade-in</a><a data-action="used">Авто с пробегом</a></div></div>
+            <div class="nav-item"><a>Владельцам <i class="fas fa-chevron-down"></i></a><div class="dropdown-menu"><a data-action="service">Запись на сервис</a><a data-action="financial">Financial Services</a></div></div>
+            <div class="nav-item"><a>Больше о BMW <i class="fas fa-chevron-down"></i></a><div class="dropdown-menu"><a id="historyBtn">История бренда</a><a id="techBtn">Технологии</a><a id="mExpBtn">M Experience</a><a id="clubBtn">Эксклюзивный клуб</a></div></div>
+            <div class="nav-item"><a data-action="dealers">Дилерская сеть</a></div>
+        </div>
+        <div class="nav-icons">
+            <i class="fas fa-search" id="searchIcon"></i>
+            <button class="user-auth-btn" id="authBtn"><i class="fas fa-user-circle"></i><span id="userNameDisplay">Войти</span></button>
+        </div>
+    </div>
+</header>
+
+<div class="hero-slider" id="heroSlider">
+    <div class="slide active" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.5), rgba(0,0,0,0.2)), url('images/hero_7series.png'); background-color: #1a344d;"><div class="slide-content"><h2>Оригинальные аксессуары BMW</h2><p>Диски, шилдики, эмблемы и многое другое</p><button class="btn-bmw">Исследовать</button></div></div>
+    <div class="slide" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.5), rgba(0,0,0,0.1)), url('images/hero_ix.png'); background-color: #1a344d;"><div class="slide-content"><h2>BMW iX</h2><p>Электрическое будущее</p><button class="btn-bmw">Узнать больше</button></div></div>
+    <div class="slider-controls" id="sliderControls"></div>
+</div>
+
+<!-- Выберите для себя -->
+<section><div class="container"><div class="section-title"><h2>Выберите для себя</h2></div><div class="choose-grid"><div class="choose-card" id="usedCarsBtn"><i class="fas fa-car-side"></i><h3>BMW в наличии</h3><p>Автомобили с пробегом</p></div><div class="choose-card" id="serviceBtn"><i class="fas fa-wrench"></i><h3>Запись на сервис</h3><p>Записаться</p></div><div class="choose-card" id="findDealerBtn"><i class="fas fa-map-marker-alt"></i><h3>Дилеры BMW</h3><p>Найти дилера</p></div><div class="choose-card" id="testDriveBtn"><i class="fas fa-key"></i><h3>Тест-драйв</h3><p>Выбрать модель</p></div></div></div></section>
+
+<!-- Аксессуары -->
+<section id="accessoriesSection">
+    <div class="container">
+        <div class="section-title"><h2>Оригинальные аксессуары BMW</h2></div>
+        <div class="accessory-cats">
+            <button class="cat-btn active" data-cat="wheels">Диски и колёса</button>
+            <button class="cat-btn" data-cat="emblems">Шилдики и эмблемы</button>
+            <button class="cat-btn" data-cat="interior">Аксессуары в салон</button>
+        </div>
+        <div id="accessoriesGrid" class="accessories-grid"></div>
+    </div>
+</section>
+
+<!-- Спецпредложения -->
+<section><div class="container"><div class="section-title"><h2>Специальные предложения</h2></div><div class="offers-grid" id="offersGrid"></div></div></section>
+
+<!-- Модельный ряд -->
+<section id="catalogSection"><div class="container"><div class="section-title"><h2>Весь модельный ряд BMW</h2><p>11 новых моделей + 10 автомобилей с пробегом</p></div><div class="models-grid" id="modelsGrid"></div></div></section>
+
+<!-- Форма заявки -->
+<section><div class="container"><div class="form-section"><div class="section-title"><h2>Оставить заявку</h2></div><div class="form-grid"><div><div class="form-group"><input type="text" id="formName" placeholder="Имя*"></div><div class="form-group"><input type="tel" id="formPhone" placeholder="Телефон*"></div><div class="form-group"><input type="email" id="formEmail" placeholder="Email"></div></div><div><div class="form-group"><input type="text" id="formCity" placeholder="Город*"></div><div class="form-group"><input type="date" id="formDate"></div><div class="checkbox-group"><input type="checkbox" id="consent1"> <label>Согласие на обработку данных</label></div><button class="btn-submit" id="submitFormBtn">Отправить</button></div></div></div></div></section>
+
+<!-- Страница "BMW в наличии" (Авто с пробегом) -->
+<div id="usedPage" class="used-page"><button class="close-used" id="closeUsedBtn">&times;</button><div class="container"><h1>Автомобили с пробегом</h1><div id="usedCarsGrid" class="used-grid"></div></div></div>
+
+<!-- Модалки сервис, дилеры, тест-драйв -->
+<div id="serviceModal" class="modal"><div class="modal-content"><button class="close-modal" id="closeServiceModal">&times;</button><h3>Запись на сервис</h3><div class="service-form"><select id="serviceType"><option>Выберите услугу</option><option>Диагностика</option><option>Замена масла</option><option>Замена колёс</option><option>Шиномонтаж</option><option>ТО</option><option>Замена тормозов</option><option>Ремонт подвески</option><option>Чистка кондиционера</option><option>Полировка</option><option>Компьютерная диагностика</option></select><input type="text" id="serviceName" placeholder="Ваше имя*"><input type="tel" id="servicePhone" placeholder="Телефон*"><input type="date" id="serviceDate"><input type="time" id="serviceTime"><textarea rows="2" id="serviceComment" placeholder="Модель авто, пожелания"></textarea><button class="btn-submit" id="submitServiceBtn">Записаться</button></div></div></div>
+
+<div id="dealersModal" class="modal"><div class="modal-content"><button class="close-modal" id="closeDealersModal">&times;</button><h3>Официальные дилеры BMW</h3><div class="dealer-list"><div class="dealer-item"><strong>Авилон Белая Дача</strong><br>Москва, Коммерческий пр., 10</div><div class="dealer-item"><strong>Авилон Волгоградский пр.</strong><br>Москва, Волгоградский пр., 41</div><div class="dealer-item"><strong>Авто-Авангард</strong><br>Москва, Новорижское ш., 8 км</div><div class="dealer-item"><strong>АВТОДОМ Зорге</strong><br>Москва, ул. Зорге, 17</div><div class="dealer-item"><strong>BMW Санкт-Петербург</strong><br>СПб, Выборгское ш., 15</div><div class="dealer-item"><strong>BMW Казань</strong><br>ул. Академика Парина, 8</div><div class="dealer-item"><strong>BMW Екатеринбург</strong><br>ул. Малышева, 120</div></div></div></div>
+
+<div id="testdriveModal" class="modal"><div class="modal-content"><button class="close-modal" id="closeTestdriveModal">&times;</button><h3>Запись на тест-драйв</h3><div class="testdrive-form"><select id="testdriveModel"><option>Выберите модель</option><option>BMW X7 2021</option><option>BMW X5 2023</option><option>BMW 3 Series G20</option><option>BMW 5 Series G30</option><option>BMW iX</option><option>BMW i4</option><option>BMW M3 Competition</option><option>BMW X6 M Sport</option></select><input type="text" id="testdriveName" placeholder="Ваше имя*"><input type="tel" id="testdrivePhone" placeholder="Телефон*"><input type="date" id="testdriveDate"><input type="time" id="testdriveTime"><button class="btn-submit" id="submitTestdriveBtn">Записаться</button></div></div></div>
+
+<!-- Модальное окно для деталей модели -->
+<div id="detailModal" class="modal"><div class="modal-content"><button class="close-modal" id="closeDetailModal">&times;</button><div id="modalBody"></div></div></div>
+
+<!-- Панель разработчика -->
+<div id="devPanel" style="display:none; position:fixed; bottom:20px; right:20px; background:#0a0e12; color:#0f0; padding:15px; border-radius:20px; z-index:5000; border:1px solid #1e88e5;"><h4>👨‍💻 Панель разработчика</h4><button id="clearLocalStorageBtn">Очистить кэш</button><button id="devLogoutBtn">Выйти</button></div>
+
+<footer><div class="container"><div class="footer-grid"><div class="footer-col"><h4>Покупка</h4><a data-action="used">Авто с пробегом</a></div><div class="footer-col"><h4>Владельцам</h4><a data-action="service">Запись на сервис</a></div><div class="footer-col"><h4>BMW Россия</h4><a data-action="dealers">Дилерская сеть</a></div></div><div class="footer-bottom"><p>Служба поддержки: 8-800-70-07-269</p><p>© 2026, BMW AG</p></div></div></footer>
+<div id="toastMsg" class="toast">✨ Уведомление</div>
+
+<script>
+    // ========== ВСЕ ПУТИ К ФАЙЛАМ .PNG (папка images) ==========
+    const img = {
+        // слайдер
+        hero7:  "images/hero_7series.png",
+        heroIx: "images/hero_ix.png",
+        // новые модели
+        model1:  "images/bmw_1series.png",
+        model2:  "images/bmw_2series.png",
+        model3:  "images/bmw_3series.png",
+        model4:  "images/bmw_4series.png",
+        model5:  "images/bmw_5series.png",
+        model6:  "images/bmw_7series.png",
+        model7:  "images/bmw_x3.png",
+        model8:  "images/bmw_x5.png",
+        model9:  "images/bmw_x7.png",
+        model10: "images/bmw_ix.png",
+        model11: "images/bmw_i4.png",
+        // с пробегом
+        used1:  "images/bmw_x5_used.png",
+        used2:  "images/bmw_5series_used.png",
+        used3:  "images/bmw_x3_used.png",
+        used4:  "images/bmw_x6_used.png",
+        used5:  "images/bmw_3series_used.png",
+        used6:  "images/bmw_x4_used.png",
+        used7:  "images/bmw_7series_used.png",
+        used8:  "images/bmw_x1_used.png",
+        used9:  "images/bmw_m4_used.png",
+        used10: "images/bmw_8series_used.png",
+        // аксессуары
+        wheel1:  "images/wheel_m_perf.png",
+        wheel2:  "images/wheel_individual.png",
+        wheel3:  "images/wheel_winter.png",
+        emblem1: "images/emblem_m.png",
+        emblem2: "images/emblem_black.png",
+        emblem3: "images/emblem_i.png",
+        interior1:"images/interior_mats.png",
+        interior2:"images/interior_wheel.png",
+        interior3:"images/interior_sills.png",
+        // спецпредложения
+        offer1:  "images/offer_oil.png",
+        offer2:  "images/offer_used.png",
+        offer3:  "images/offer_brakes.png"
+    };
+    
+    // Заглушка если картинка не загрузилась (чтобы не было битых ссылок)
+    function handleImageError(imgElement, modelName) {
+        imgElement.onerror = null;
+        imgElement.src = "https://placehold.co/800x500?text=" + encodeURIComponent(modelName);
+    }
+    
+    // Данные автомобилей (21 модель) – используем img.*
+    const modelsData = [
+        { id:1, name:"BMW 1 Series 128ti", price:"2 990 000 ₽", engine:"2.0 л / 265 л.с.", accel:"6.1 с", type:"sedan", condition:"new", img: img.model1, history:"Компактный хэтчбек", specs: { drive:"Передний", transmission:"8-ступ. Steptronic", fuel:"9.2 л/100км", trunk:"380 л" } },
+        { id:2, name:"BMW 2 Series Coupe", price:"3 450 000 ₽", engine:"2.0 л / 184 л.с.", accel:"7.5 с", type:"coupe", condition:"new", img: img.model2, history:"Заднеприводное купе", specs: { drive:"Задний", transmission:"8-ступ. АКПП", fuel:"7.8 л/100км", trunk:"390 л" } },
+        { id:3, name:"BMW 3 Series 330i", price:"3 890 000 ₽", engine:"2.0 л / 258 л.с.", accel:"5.8 с", type:"sedan", condition:"new", img: img.model3, history:"Спортивный седан", specs: { drive:"Задний", transmission:"8-ступ. Steptronic", fuel:"7.5 л/100км", trunk:"480 л" } },
+        { id:4, name:"BMW 4 Series Coupe", price:"4 200 000 ₽", engine:"2.0 л / 258 л.с.", accel:"5.9 с", type:"coupe", condition:"new", img: img.model4, history:"Агрессивный дизайн", specs: { drive:"Задний", transmission:"8-ступ. АКПП", fuel:"7.9 л/100км", trunk:"440 л" } },
+        { id:5, name:"BMW 5 Series 530i", price:"4 750 000 ₽", engine:"2.0 л / 245 л.с.", accel:"6.3 с", type:"sedan", condition:"new", img: img.model5, history:"Бизнес-класс", specs: { drive:"Задний / xDrive", transmission:"8-ступ. АКПП", fuel:"7.9 л/100км", trunk:"530 л" } },
+        { id:6, name:"BMW 7 Series 740i", price:"8 990 000 ₽", engine:"3.0 л / 380 л.с.", accel:"5.4 с", type:"sedan", condition:"new", img: img.model6, history:"Флагманский седан", specs: { drive:"Задний", transmission:"8-ступ. АКПП", fuel:"8.5 л/100км", trunk:"540 л" } },
+        { id:7, name:"BMW X3 xDrive30i", price:"4 380 000 ₽", engine:"2.0 л / 245 л.с.", accel:"6.6 с", type:"suv", condition:"new", img: img.model7, history:"Универсальный SAV", specs: { drive:"Полный (xDrive)", transmission:"8-ступ. АКПП", fuel:"8.4 л/100км", trunk:"550 л" } },
+        { id:8, name:"BMW X5 xDrive40i", price:"7 450 000 ₽", engine:"3.0 л / 381 л.с.", accel:"5.4 с", type:"suv", condition:"new", img: img.model8, history:"Первый SAV", specs: { drive:"Полный (xDrive)", transmission:"8-ступ. АКПП", fuel:"9.4 л/100км", trunk:"650 л" } },
+        { id:9, name:"BMW X7 xDrive40i", price:"9 490 000 ₽", engine:"3.0 л / 381 л.с.", accel:"5.8 с", type:"suv", condition:"new", img: img.model9, history:"7-местный флагман", specs: { drive:"Полный (xDrive)", transmission:"8-ступ. АКПП", fuel:"10.2 л/100км", trunk:"750 л" } },
+        { id:10, name:"BMW iX xDrive40", price:"7 290 000 ₽", engine:"электромотор / 326 л.с.", accel:"6.1 с", type:"electric", condition:"new", img: img.model10, history:"Электрический SAV", specs: { drive:"Полный (xDrive)", transmission:"редуктор", battery:"76.6 кВт·ч", range:"425 км" } },
+        { id:11, name:"BMW i4 eDrive40", price:"5 390 000 ₽", engine:"электромотор / 340 л.с.", accel:"5.7 с", type:"electric", condition:"new", img: img.model11, history:"Электрический Gran Coupe", specs: { drive:"Задний", transmission:"редуктор", battery:"81 кВт·ч", range:"590 км" } },
+        { id:12, name:"BMW X5 2019", price:"4 535 000 ₽", engine:"3.0 л / 265 л.с.", accel:"6.5 с", type:"suv", condition:"used", img: img.used1, history:"Пробег 94 617 км", specs: { drive:"Полный", transmission:"8-ступ. АКПП", fuel:"8.9 л/100км", trunk:"650 л" } },
+        { id:13, name:"BMW 5 Series 2020", price:"3 690 000 ₽", engine:"2.0 л / 184 л.с.", accel:"7.2 с", type:"sedan", condition:"used", img: img.used2, history:"Пробег 62 000 км", specs: { drive:"Задний", transmission:"8-ступ. АКПП", fuel:"7.8 л/100км", trunk:"530 л" } },
+        { id:14, name:"BMW X3 2021", price:"3 890 000 ₽", engine:"2.0 л / 184 л.с.", accel:"7.1 с", type:"suv", condition:"used", img: img.used3, history:"Пробег 38 000 км", specs: { drive:"Полный", transmission:"8-ступ. АКПП", fuel:"8.4 л/100км", trunk:"550 л" } },
+        { id:15, name:"BMW X6 2020", price:"5 990 000 ₽", engine:"3.0 л / 381 л.с.", accel:"5.2 с", type:"suv", condition:"used", img: img.used4, history:"Пробег 45 000 км", specs: { drive:"Полный", transmission:"8-ступ. АКПП", fuel:"9.6 л/100км", trunk:"580 л" } },
+        { id:16, name:"BMW 3 Series 2022", price:"3 290 000 ₽", engine:"2.0 л / 184 л.с.", accel:"7.0 с", type:"sedan", condition:"used", img: img.used5, history:"Пробег 28 000 км", specs: { drive:"Задний", transmission:"8-ступ. АКПП", fuel:"7.6 л/100км", trunk:"480 л" } },
+        { id:17, name:"BMW X4 2021", price:"4 190 000 ₽", engine:"2.0 л / 249 л.с.", accel:"6.4 с", type:"suv", condition:"used", img: img.used6, history:"Пробег 34 000 км", specs: { drive:"Полный", transmission:"8-ступ. АКПП", fuel:"8.6 л/100км", trunk:"525 л" } },
+        { id:18, name:"BMW 7 Series 2019", price:"5 890 000 ₽", engine:"3.0 л / 326 л.с.", accel:"5.6 с", type:"sedan", condition:"used", img: img.used7, history:"Пробег 72 000 км", specs: { drive:"Задний", transmission:"8-ступ. АКПП", fuel:"8.8 л/100км", trunk:"540 л" } },
+        { id:19, name:"BMW X1 2022", price:"2 990 000 ₽", engine:"1.5 л / 136 л.с.", accel:"8.9 с", type:"suv", condition:"used", img: img.used8, history:"Пробег 19 000 км", specs: { drive:"Передний", transmission:"7-ступ. DCT", fuel:"7.1 л/100км", trunk:"505 л" } },
+        { id:20, name:"BMW M4 Competition 2021", price:"6 990 000 ₽", engine:"3.0 л / 510 л.с.", accel:"3.9 с", type:"m", condition:"used", img: img.used9, history:"Пробег 26 000 км", specs: { drive:"Задний", transmission:"8-ступ. M Steptronic", fuel:"11.5 л/100км", trunk:"440 л" } },
+        { id:21, name:"BMW 8 Series 2021", price:"7 490 000 ₽", engine:"3.0 л / 333 л.с.", accel:"5.0 с", type:"coupe", condition:"used", img: img.used10, history:"Пробег 31 000 км", specs: { drive:"Задний", transmission:"8-ступ. АКПП", fuel:"8.9 л/100км", trunk:"440 л" } }
+    ];
+    
+    // Аксессуары
+    const accessoriesData = {
+        wheels: [
+            { name:"M Performance 20\"", price:"89 900 ₽", img: img.wheel1, desc:"Кованые диски M Performance" },
+            { name:"Individual V-Spoke 21\"", price:"124 500 ₽", img: img.wheel2, desc:"Эксклюзивная полировка" },
+            { name:"Зимние колёса 18\"", price:"76 300 ₽", img: img.wheel3, desc:"RunFlat, с дисками" }
+        ],
+        emblems: [
+            { name:"Шилдик M Performance", price:"3 900 ₽", img: img.emblem1, desc:"Оригинальный значок" },
+            { name:"Набор эмблем BMW (чёрный)", price:"5 200 ₽", img: img.emblem2, desc:"Black Edition" },
+            { name:"Шилдик BMW i (синий)", price:"2 200 ₽", img: img.emblem3, desc:"Для электромобилей" }
+        ],
+        interior: [
+            { name:"Коврики салона M", price:"12 900 ₽", img: img.interior1, desc:"Ворс 850 г/м²" },
+            { name:"Спортивный руль M", price:"38 500 ₽", img: img.interior2, desc:"С подогревом" },
+            { name:"Пороги с подсветкой", price:"15 800 ₽", img: img.interior3, desc:"LED-накладки" }
+        ]
+    };
+    
+    const offers = [
+        { title:"Замена масла", desc:"у официального дилера", img: img.offer1 },
+        { title:"BMW с пробегом", desc:"у официального дилера", img: img.offer2 },
+        { title:"Специальные условия на замену колодок", desc:"Всё включено", img: img.offer3 }
+    ];
+    
+    // ========== ФУНКЦИИ ==========
+    function showToast(msg, isErr = false) {
+        const t = document.getElementById('toastMsg');
+        t.textContent = msg;
+        t.style.background = isErr ? '#b53b2e' : '#1a2a3a';
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2500);
+    }
+    function closeModal(modalId) { document.getElementById(modalId).classList.remove('active'); }
+    
+    let currentCat = 'wheels';
+    function renderAccessories(cat) {
+        const grid = document.getElementById('accessoriesGrid');
+        const items = accessoriesData[cat];
+        grid.innerHTML = items.map(a => `<div class="accessory-card" onclick="showToast('${a.desc}')"><div class="accessory-img" style="background-image:url(${a.img}); background-size: cover;"></div><div class="accessory-info"><h3>${a.name}</h3><div class="accessory-price">${a.price}</div></div></div>`).join('');
+        document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelector(`.cat-btn[data-cat="${cat}"]`).classList.add('active');
+    }
+    
+    function renderModels(filterType = 'all') {
+        const grid = document.getElementById('modelsGrid');
+        let filtered = modelsData.filter(m => filterType === 'all' ? true : m.type === filterType);
+        grid.innerHTML = filtered.map(car => `
+            <div class="model-card" onclick="showModelDetail(${car.id})">
+                <div class="model-img" style="background-image:url(${car.img}); background-size: cover;"></div>
+                <div class="model-info">
+                    <h3>${car.name} ${car.condition === 'used' ? '<span class="badge-used">с пробегом</span>' : '<span style="background:#1e88e5; padding:2px 8px; border-radius:20px; font-size:0.7rem; color:white; margin-left:8px;">новый</span>'}</h3>
+                    <div class="model-price">${car.price}</div>
+                    <div class="model-specs">${car.engine} • ${car.accel}</div>
+                </div>
+            </div>
+        `).join('');
+    }
+    function showModelDetail(id) {
+        const car = modelsData.find(m => m.id === id);
+        const modalBody = document.getElementById('modalBody');
+        let extraSpecs = '';
+        if(car.specs) {
+            extraSpecs = `<div class="specs-grid">
+                <div class="spec-item">Привод: <span class="spec-value">${car.specs.drive || '—'}</span></div>
+                <div class="spec-item">Трансмиссия: <span class="spec-value">${car.specs.transmission || '—'}</span></div>
+                <div class="spec-item">Расход топлива: <span class="spec-value">${car.specs.fuel || '—'}</span></div>
+                <div class="spec-item">Объём багажника: <span class="spec-value">${car.specs.trunk || '—'}</span></div>
+                ${car.specs.battery ? `<div class="spec-item">Аккумулятор: <span class="spec-value">${car.specs.battery}</span></div>` : ''}
+                ${car.specs.range ? `<div class="spec-item">Запас хода: <span class="spec-value">${car.specs.range}</span></div>` : ''}
+            </div>`;
+        }
+        modalBody.innerHTML = `
+            <div class="car-detail">
+                <h2>${car.name}</h2>
+                <img src="${car.img}" alt="${car.name}" onerror="this.onerror=null; this.src='https://placehold.co/800x500?text=BMW+${encodeURIComponent(car.name)}'">
+                <div style="display: flex; gap: 30px; flex-wrap: wrap;">
+                    <div style="flex:1;"><p><strong>Цена:</strong> ${car.price}</p><p><strong>Двигатель:</strong> ${car.engine}</p><p><strong>Разгон 0-100 км/ч:</strong> ${car.accel}</p></div>
+                    <div style="flex:2;">${extraSpecs}</div>
+                </div>
+                <div><strong>История модели:</strong> ${car.history}</div>
+                <button class="btn-submit" style="margin-top:20px;" onclick="showToast('Заявка на ${car.name} отправлена')">Оставить заявку</button>
+            </div>
+        `;
+        document.getElementById('detailModal').classList.add('active');
+    }
+    
+    const usedCars = modelsData.filter(m => m.condition === 'used').map(c => ({ model:c.name, price:c.price, engine:c.engine, mileage: c.history.match(/\d+\s?км/)?.[0] || 'неизвестно', img:c.img, desc:c.history }));
+    function renderUsedCars() {
+        const grid = document.getElementById('usedCarsGrid');
+        grid.innerHTML = usedCars.map(c => `<div class="used-card" onclick="showToast('Заявка на ${c.model}')"><div class="used-img" style="background-image:url(${c.img}); background-size: cover;"></div><div class="used-info"><h3>${c.model}</h3><p>${c.engine}</p><div class="used-price">${c.price}</div></div></div>`).join('');
+    }
+    
+    function renderOffers() {
+        const grid = document.getElementById('offersGrid');
+        grid.innerHTML = offers.map(o => `<div class="offer-card"><div class="offer-img" style="background-image:url(${o.img}); background-size: cover;"></div><div class="offer-content"><h3>${o.title}</h3><p>${o.desc}</p><span class="offer-link" onclick="showToast('Подробнее о ${o.title}')">Подробнее →</span></div></div>`).join('');
+    }
+    
+    // Обработчики (все кнопки)
+    document.getElementById('serviceBtn').addEventListener('click', () => document.getElementById('serviceModal').classList.add('active'));
+    document.getElementById('findDealerBtn').addEventListener('click', () => document.getElementById('dealersModal').classList.add('active'));
+    document.getElementById('testDriveBtn').addEventListener('click', () => document.getElementById('testdriveModal').classList.add('active'));
+    document.getElementById('closeServiceModal').onclick = () => closeModal('serviceModal');
+    document.getElementById('closeDealersModal').onclick = () => closeModal('dealersModal');
+    document.getElementById('closeTestdriveModal').onclick = () => closeModal('testdriveModal');
+    document.getElementById('closeDetailModal').onclick = () => closeModal('detailModal');
+    document.getElementById('closeUsedBtn').onclick = () => document.getElementById('usedPage').classList.remove('active');
+    document.getElementById('submitServiceBtn').onclick = () => { const name = document.getElementById('serviceName').value.trim(); if (name) { showToast(`✅ ${name}, вы записаны на сервис!`); closeModal('serviceModal'); } else showToast('Введите имя', true); };
+    document.getElementById('submitTestdriveBtn').onclick = () => { const name = document.getElementById('testdriveName').value.trim(); if (name) { showToast(`✅ ${name}, запись на тест-драйв оформлена!`); closeModal('testdriveModal'); } else showToast('Введите имя', true); };
+    
+    function handleAction(action) {
+        if(action === 'used') { renderUsedCars(); document.getElementById('usedPage').classList.add('active'); }
+        else if(action === 'service') document.getElementById('serviceModal').classList.add('active');
+        else if(action === 'dealers') document.getElementById('dealersModal').classList.add('active');
+        else if(action === 'purchase') showToast('💰 Кредит и трейд-ин');
+        else if(action === 'tradein') showToast('🤝 Trade-in');
+        else if(action === 'financial') showToast('💰 Financial Services');
+        else showToast('ℹ️ Информация');
+    }
+    document.querySelectorAll('[data-action]').forEach(el => el.addEventListener('click', (e) => handleAction(e.currentTarget.getAttribute('data-action'))));
+    document.getElementById('usedCarsBtn').onclick = () => { renderUsedCars(); document.getElementById('usedPage').classList.add('active'); };
+    document.getElementById('submitFormBtn').onclick = () => {
+        if (document.getElementById('formName').value.trim() && document.getElementById('formPhone').value.trim() && document.getElementById('consent1').checked)
+            showToast('✅ Заявка отправлена');
+        else showToast('❌ Заполните все поля и согласие', true);
+    };
+    document.getElementById('searchIcon').onclick = () => showToast('🔍 Поиск по сайту');
+    document.getElementById('logoHome').onclick = () => window.scrollTo({top:0, behavior:'smooth'});
+    document.getElementById('homeButton').onclick = () => window.scrollTo({top:0, behavior:'smooth'});
+    
+    // История бренда (расширенная)
+    const longHistory = `
+        <h2>📜 История бренда BMW</h2>
+        <div style="line-height:1.5;">
+            <p><strong>1916 год:</strong> Основание Bayerische Motoren Werke как производителя авиадвигателей.</p>
+            <p><strong>1923 год:</strong> Первый мотоцикл BMW R32.</p>
+            <p><strong>1928 год:</strong> Начало производства автомобилей (модель Dixi).</p>
+            <p><strong>1936 год:</strong> Легендарный BMW 328 — более 120 побед в гонках.</p>
+            <p><strong>1951 год:</strong> Послевоенный седан 501 «Барокко-ангел».</p>
+            <p><strong>1962 год:</strong> «Neue Klasse» (1500) спасла компанию от банкротства.</p>
+            <p><strong>1972 год:</strong> Создание подразделения BMW Motorsport (M).</p>
+            <p><strong>1975 год:</strong> Первое поколение BMW 3 Series — бестселлер.</p>
+            <p><strong>1999 год:</strong> BMW X5 — первый SAV, создавший новый класс.</p>
+            <p><strong>2013 год:</strong> Электромобили i3 и i8.</p>
+            <p><strong>2020-е:</strong> Стратегия электрификации: i4, iX, i7, i5.</p>
+            <p><strong>Девиз:</strong> «Freude am Fahren» — «Удовольствие от вождения».</p>
+        </div>
+        <button class="btn-submit" style="margin-top:20px;" onclick="closeModal('detailModal')">Закрыть</button>
+    `;
+    document.getElementById('historyBtn').onclick = () => { document.getElementById('modalBody').innerHTML = longHistory; document.getElementById('detailModal').classList.add('active'); };
+    document.getElementById('techBtn').onclick = () => { document.getElementById('modalBody').innerHTML = `<h2>Технологии BMW</h2><p>iDrive, лазерные фары, карбоновый кузов, eDrive 5-го поколения.</p><button class="btn-submit" onclick="closeModal('detailModal')">Закрыть</button>`; document.getElementById('detailModal').classList.add('active'); };
+    document.getElementById('mExpBtn').onclick = () => { document.getElementById('modalBody').innerHTML = `<h2>BMW M Driving Experience</h2><p>Трек-дни на Нюрбургринге и Moscow Raceway.</p><button class="btn-submit" onclick="closeModal('detailModal')">Закрыть</button>`; document.getElementById('detailModal').classList.add('active'); };
+    document.getElementById('clubBtn').onclick = () => { document.getElementById('modalBody').innerHTML = `<h2>Эксклюзивный клуб BMW</h2><p>Привилегии для владельцев.</p><button class="btn-submit" onclick="closeModal('detailModal')">Закрыть</button>`; document.getElementById('detailModal').classList.add('active'); };
+    
+    document.querySelectorAll('[data-filter]').forEach(el => el.addEventListener('click', (e) => { const f = e.currentTarget.getAttribute('data-filter'); renderModels(f); document.getElementById('catalogSection').scrollIntoView({behavior:'smooth'}); showToast(`Показаны ${f==='all'?'все модели':f}`); }));
+    document.querySelectorAll('.cat-btn').forEach(btn => btn.addEventListener('click', () => { currentCat = btn.getAttribute('data-cat'); renderAccessories(currentCat); }));
+    
+    // Слайдер
+    let slides = document.querySelectorAll('.slide'), curIdx = 0, interval;
+    const controlsDiv = document.getElementById('sliderControls');
+    if(controlsDiv && slides.length) {
+        slides.forEach((_, i) => { let d = document.createElement('div'); d.classList.add('slider-dot'); if(i===0) d.classList.add('active-dot'); d.onclick = () => goToSlide(i); controlsDiv.appendChild(d); });
+        function goToSlide(i) { slides[curIdx].classList.remove('active'); slides[i].classList.add('active'); document.querySelectorAll('.slider-dot')[curIdx].classList.remove('active-dot'); document.querySelectorAll('.slider-dot')[i].classList.add('active-dot'); curIdx = i; resetInterval(); }
+        function nextSlide() { goToSlide((curIdx+1)%slides.length); }
+        function resetInterval() { clearInterval(interval); interval = setInterval(nextSlide, 6000); }
+        resetInterval();
+    }
+    document.querySelectorAll('.btn-bmw').forEach(btn => btn.onclick = () => showToast('Исследуйте мир BMW'));
+    
+    // Режим разработчика (admin / admin1234)
+    let isDev = false;
+    const authBtn = document.getElementById('authBtn');
+    const userNameSpan = document.getElementById('userNameDisplay');
+    const devPanel = document.getElementById('devPanel');
+    authBtn.onclick = () => {
+        if(isDev) {
+            isDev = false;
+            userNameSpan.textContent = 'Войти';
+            devPanel.style.display = 'none';
+            showToast('Вы вышли');
+        } else {
+            const login = prompt('Введите логин разработчика:');
+            if(login === 'admin') {
+                const pwd = prompt('Введите пароль:');
+                if(pwd === 'admin1234') {
+                    isDev = true;
+                    userNameSpan.textContent = 'Dev';
+                    devPanel.style.display = 'block';
+                    showToast('Вход как разработчик');
+                } else showToast('Неверный пароль', true);
+            } else if(login) showToast('Неверный логин', true);
+        }
+    };
+    document.getElementById('clearLocalStorageBtn').onclick = () => { localStorage.clear(); showToast('Локальное хранилище очищено'); };
+    document.getElementById('devLogoutBtn').onclick = () => {
+        isDev = false;
+        userNameSpan.textContent = 'Войти';
+        devPanel.style.display = 'none';
+        showToast('Выход из режима разработчика');
+    };
+    
+    renderAccessories('wheels');
+    renderModels('all');
+    renderOffers();
+    renderUsedCars();
+</script>
+</body>
+</html>
